@@ -8,114 +8,172 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts for Urdu/Arabic -->
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&family=Montserrat:wght@500;700;800&display=swap" rel="stylesheet">
+    
     <style>
         body { font-family: 'Noto Naskh Arabic', sans-serif; }
+        .font-eng { font-family: 'Montserrat', sans-serif; }
+        .goog-te-banner-frame { display: none !important; }
+        body { top: 0px !important; }
+        #google_translate_element select {
+            background-color: #0f172a;
+            color: #f8fafc;
+            border: 1px solid #334155;
+            padding: 5px 8px;
+            border-radius: 8px;
+            font-size: 11px;
+            outline: none;
+        }
+        .goog-logo-link, .goog-te-gadget span { display: none !important; }
+        .goog-te-gadget { color: transparent !important; font-size: 0px !important; }
+        @media print {
+            body * { visibility: hidden; }
+            #printable-gatepass, #printable-gatepass * { visibility: visible; }
+            #printable-gatepass { position: absolute; left: 0; top: 0; width: 100%; color: #000 !important; background: #fff !important; }
+        }
     </style>
 </head>
-<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between relative">
 
-    <!-- Top Navigation Header -->
-    <header class="bg-slate-800 border-b border-slate-700 p-4 sticky top-0 z-30 shadow-lg">
-        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-3">
+    <!-- TEMPORARY DRIVER BADGE (Niaz | ID: 91000045) -->
+    <div id="temp-side-badge" class="fixed bottom-5 right-5 bg-slate-900/95 border border-amber-500/50 p-3.5 rounded-2xl shadow-2xl z-50 flex items-center gap-3 text-xs backdrop-blur-md transition-all">
+        <div class="bg-amber-500/20 text-amber-400 p-2.5 rounded-xl border border-amber-500/30">
+            <i class="fa-solid fa-id-card-clip text-xl"></i>
+        </div>
+        <div>
+            <div class="flex items-center gap-2">
+                <span class="font-bold text-white text-sm font-eng">Niaz</span>
+                <span class="bg-amber-500/20 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-amber-500/30">Driver ID</span>
+            </div>
+            <p class="text-slate-400 font-mono text-xs mt-0.5">ID: 91000045</p>
+        </div>
+        <button onclick="document.getElementById('temp-side-badge').remove()" class="text-slate-500 hover:text-red-400 mr-2 p-1 transition" title="ہٹائیں">
+            <i class="fa-solid fa-xmark text-sm"></i>
+        </button>
+    </div>
+
+    <!-- Top Corporate Navigation Header -->
+    <header class="bg-slate-900 border-b border-slate-800 p-3.5 sticky top-0 z-30 shadow-xl">
+        <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+            
+            <!-- DYNAMIC COMPANY BRANDING HEADER -->
             <div class="flex items-center gap-3">
-                <div class="bg-amber-500 text-slate-900 p-2.5 rounded-xl font-bold text-xl">
+                <div class="bg-amber-500 p-2 rounded-xl flex items-center justify-center shadow-md text-slate-950 font-bold text-xl">
                     <i class="fa-solid fa-truck-ramp-box"></i>
                 </div>
                 <div>
-                    <h1 class="font-bold text-lg text-amber-400 leading-tight">سمارٹ ٹرانسپورٹر (FleetFlow)</h1>
-                    <p class="text-xs text-slate-400">ٹرانسپورٹ و مٹیریل لاجسٹکس مینیجمنٹ</p>
+                    <div class="flex items-center gap-2">
+                        <span id="display-company-name" class="font-bold text-lg text-white font-eng tracking-wide">AL BAWANI SERVICES</span>
+                        <button onclick="openModal('company-modal')" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-amber-400 px-2 py-0.5 rounded border border-slate-700 transition" title="کمپنی کا نام تبدیل کریں">
+                            <i class="fa-solid fa-pen"></i> تبدیل
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-slate-400">سمارٹ ٹرانسپورٹ و مٹیریل لاجسٹکس مینیجمنٹ</p>
                 </div>
             </div>
 
-            <!-- Action Buttons -->
+            <!-- Controls: Translate & Actions -->
             <div class="flex flex-wrap items-center gap-2">
-                <button onclick="openModal('trip-modal')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs md:text-sm px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
-                    <i class="fa-solid fa-plus"></i> نیا ٹرپ درج کریں
+                <div class="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center gap-1">
+                    <i class="fa-solid fa-globe text-amber-400 px-1.5 text-xs"></i>
+                    <div id="google_translate_element"></div>
+                </div>
+
+                <button onclick="openModal('trip-modal')" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs md:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shadow-lg shadow-amber-500/10">
+                    <i class="fa-solid fa-plus"></i> نیا ٹرپ
                 </button>
-                <button onclick="generateWhatsAppReport()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs md:text-sm px-3 py-2 rounded-lg flex items-center gap-1.5 transition">
-                    <i class="fa-brands fa-whatsapp text-lg"></i> واٹس ایپ رپورٹ
+                <button onclick="generateWhatsAppReport()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs md:text-sm px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition shadow-lg shadow-emerald-600/10">
+                    <i class="fa-brands fa-whatsapp text-base"></i> واٹس ایپ رپورٹ
                 </button>
-                <button onclick="exportCSV()" class="bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs px-2.5 py-2 rounded-lg transition" title="ڈیٹا ڈاؤن لوڈ کریں">
-                    <i class="fa-solid fa-file-excel"></i> CSV
+                <button onclick="exportCSV()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-2 rounded-xl border border-slate-700 transition" title="Excel Export">
+                    <i class="fa-solid fa-file-excel text-emerald-400"></i> CSV
                 </button>
             </div>
         </div>
     </header>
 
-    <!-- Main Container -->
+    <!-- Main Content Area -->
     <main class="max-w-6xl mx-auto w-full p-4 space-y-6 flex-grow">
 
-        <!-- Metrics Dashboard Summary -->
+        <!-- Metrics Executive Cards -->
         <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-            <div class="bg-slate-800 border border-slate-700/60 p-4 rounded-xl shadow-sm">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-sm">
                 <div class="text-xs text-slate-400 flex items-center justify-between">
-                    <span>کل ٹرپ (آج)</span>
-                    <i class="fa-solid fa-truck-moving text-amber-400"></i>
+                    <span>کل ڈیلیوری ٹرپس</span>
+                    <i class="fa-solid fa-truck-fast text-amber-400 text-base"></i>
                 </div>
-                <div class="text-2xl font-bold text-slate-100 mt-2" id="stat-total-trips">0</div>
+                <div class="text-2xl font-bold text-white mt-2 font-eng" id="stat-total-trips">0</div>
             </div>
-            <div class="bg-slate-800 border border-slate-700/60 p-4 rounded-xl shadow-sm">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-sm">
                 <div class="text-xs text-slate-400 flex items-center justify-between">
                     <span>ڈیلیور شدہ مواد</span>
-                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                    <i class="fa-solid fa-circle-check text-emerald-400 text-base"></i>
                 </div>
-                <div class="text-2xl font-bold text-emerald-400 mt-2" id="stat-delivered">0</div>
+                <div class="text-2xl font-bold text-emerald-400 mt-2 font-eng" id="stat-delivered">0</div>
             </div>
-            <div class="bg-slate-800 border border-slate-700/60 p-4 rounded-xl shadow-sm">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-sm">
                 <div class="text-xs text-slate-400 flex items-center justify-between">
-                    <span>ڈیزل خرچہ (SAR)</span>
-                    <i class="fa-solid fa-gas-pump text-amber-500"></i>
+                    <span>ڈیزیل خرچہ (SAR)</span>
+                    <i class="fa-solid fa-gas-pump text-red-400 text-base"></i>
                 </div>
-                <div class="text-2xl font-bold text-amber-400 mt-2" id="stat-fuel-cost">0</div>
+                <div class="text-2xl font-bold text-red-400 mt-2 font-eng" id="stat-fuel-cost">0</div>
             </div>
-            <div class="bg-slate-800 border border-slate-700/60 p-4 rounded-xl shadow-sm">
+            <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-sm">
                 <div class="text-xs text-slate-400 flex items-center justify-between">
-                    <span>فعال ڈرائیور / گینگ</span>
-                    <i class="fa-solid fa-users text-sky-400"></i>
+                    <span>فعال ڈرائیورز</span>
+                    <i class="fa-solid fa-user-shield text-sky-400 text-base"></i>
                 </div>
-                <div class="text-2xl font-bold text-sky-400 mt-2" id="stat-drivers">0</div>
+                <div class="text-2xl font-bold text-sky-400 mt-2 font-eng" id="stat-drivers">0</div>
             </div>
         </div>
 
-        <!-- Navigation Tabs -->
-        <div class="flex border-b border-slate-700 space-x-2 space-x-reverse overflow-x-auto text-sm">
-            <button onclick="switchTab('trips')" id="tab-btn-trips" class="py-2.5 px-4 font-bold border-b-2 border-amber-400 text-amber-400 flex items-center gap-2 whitespace-nowrap">
-                <i class="fa-solid fa-list-check"></i> میٹریل لاگ (Trips)
-            </button>
-            <button onclick="switchTab('roster')" id="tab-btn-roster" class="py-2.5 px-4 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
-                <i class="fa-solid fa-clock"></i> 8AM-8PM روسٹر (Shift)
-            </button>
-            <button onclick="switchTab('fuel')" id="tab-btn-fuel" class="py-2.5 px-4 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
-                <i class="fa-solid fa-wrench"></i> ڈیزل و مینٹیننس
-            </button>
+        <!-- Navigation & Quick Search Bar -->
+        <div class="flex flex-wrap justify-between items-center gap-3 border-b border-slate-800 pb-2">
+            <div class="flex space-x-2 space-x-reverse overflow-x-auto text-sm">
+                <button onclick="switchTab('trips')" id="tab-btn-trips" class="py-2.5 px-4 font-bold border-b-2 border-amber-400 text-amber-400 flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-list-check"></i> میٹریل لاگ (Trips)
+                </button>
+                <button onclick="switchTab('roster')" id="tab-btn-roster" class="py-2.5 px-4 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-clock-rotate-left"></i> 8AM-8PM روسٹر (Shift)
+                </button>
+                <button onclick="switchTab('fuel')" id="tab-btn-fuel" class="py-2.5 px-4 text-slate-400 hover:text-slate-200 border-b-2 border-transparent flex items-center gap-2 whitespace-nowrap">
+                    <i class="fa-solid fa-oil-can"></i> ڈیزل و مینٹیننس
+                </button>
+            </div>
+
+            <!-- Search input -->
+            <div class="relative min-w-[200px]">
+                <input type="text" id="search-input" onkeyup="filterTrips()" placeholder="سرچ (ڈرائیور / کمپنی / سائٹ)..." class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-amber-400">
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-500 text-xs"></i>
+            </div>
         </div>
 
         <!-- TAB 1: TRIPS LOG TABLE -->
         <section id="tab-trips" class="space-y-4">
-            <div class="bg-slate-800 rounded-xl border border-slate-700 overflow-hidden shadow-sm">
-                <div class="p-4 border-b border-slate-700 flex justify-between items-center">
-                    <h2 class="font-bold text-slate-200 flex items-center gap-2">
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 overflow-hidden shadow-xl">
+                <div class="p-4 border-b border-slate-800 flex justify-between items-center bg-slate-900/50">
+                    <h2 class="font-bold text-slate-100 flex items-center gap-2">
                         <i class="fa-solid fa-boxes-stacked text-amber-400"></i> روزانہ کی میٹریل ڈیلیوریز
                     </h2>
-                    <span class="text-xs bg-slate-700 text-slate-300 px-2.5 py-1 rounded-full" id="trip-count-badge">0 اینٹریز</span>
+                    <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full border border-slate-700 font-eng" id="trip-count-badge">0 Entries</span>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-right text-xs md:text-sm">
-                        <thead class="bg-slate-900/80 text-slate-400 uppercase font-semibold">
+                        <thead class="bg-slate-950/80 text-slate-400 uppercase font-semibold">
                             <tr>
                                 <th class="p-3">وقت / تاریخ</th>
-                                <th class="p-3">مقام (Site/Location)</th>
+                                <th class="p-3">کمپنی (Company)</th>
+                                <th class="p-3">مقام (Site)</th>
                                 <th class="p-3">ڈرائیور کا نام</th>
-                                <th class="p-3">گاڑی / کرین نمبر</th>
+                                <th class="p-3">گاڑی / کرین #</th>
                                 <th class="p-3">مواد (Material)</th>
-                                <th class="p-3">حالت (Status)</th>
+                                <th class="p-3">حالت</th>
                                 <th class="p-3 text-center">ایکشن</th>
                             </tr>
                         </thead>
-                        <tbody id="trips-table-body" class="divide-y divide-slate-700/60 text-slate-200">
-                            <!-- Dynamic Content -->
+                        <tbody id="trips-table-body" class="divide-y divide-slate-800 text-slate-200">
+                            <!-- Dynamic Data -->
                         </tbody>
                     </table>
                 </div>
@@ -126,28 +184,28 @@
         <section id="tab-roster" class="hidden space-y-4">
             <div class="grid md:grid-cols-2 gap-4">
                 <!-- Day Shift Card -->
-                <div class="bg-slate-800 p-4 rounded-xl border border-amber-500/30">
-                    <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3">
+                <div class="bg-slate-900 p-4 rounded-2xl border border-amber-500/20">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
                         <h3 class="font-bold text-amber-400 flex items-center gap-2">
                             <i class="fa-solid fa-sun text-lg"></i> ڈے شفٹ (08:00 AM - 08:00 PM)
                         </h3>
-                        <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded border border-amber-500/20">روزانہ</span>
+                        <span class="text-xs bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/20">روزانہ</span>
                     </div>
                     <div id="day-shift-list" class="space-y-2 text-sm text-slate-300">
-                        <p class="text-xs text-slate-400">کوئی شفٹ اینٹری موجود نہیں ہے۔</p>
+                        <p class="text-xs text-slate-500">کوئی ڈے شفٹ اینٹری موجود نہیں ہے۔</p>
                     </div>
                 </div>
 
                 <!-- Night Shift Card -->
-                <div class="bg-slate-800 p-4 rounded-xl border border-indigo-500/30">
-                    <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3">
+                <div class="bg-slate-900 p-4 rounded-2xl border border-indigo-500/20">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
                         <h3 class="font-bold text-indigo-400 flex items-center gap-2">
                             <i class="fa-solid fa-moon text-lg"></i> نائٹ شفٹ (08:00 PM - 08:00 AM)
                         </h3>
-                        <span class="text-xs bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded border border-indigo-500/20">رات</span>
+                        <span class="text-xs bg-indigo-500/10 text-indigo-400 px-2 py-0.5 rounded-full border border-indigo-500/20">رات</span>
                     </div>
                     <div id="night-shift-list" class="space-y-2 text-sm text-slate-300">
-                        <p class="text-xs text-slate-400">کوئی شفٹ اینٹری موجود نہیں ہے۔</p>
+                        <p class="text-xs text-slate-500">کوئی نائٹ شفٹ اینٹری موجود نہیں ہے۔</p>
                     </div>
                 </div>
             </div>
@@ -155,27 +213,27 @@
 
         <!-- TAB 3: DIESEL & MAINTENANCE -->
         <section id="tab-fuel" class="hidden space-y-4">
-            <div class="bg-slate-800 rounded-xl border border-slate-700 p-4">
+            <div class="bg-slate-900 rounded-2xl border border-slate-800 p-4">
                 <div class="flex justify-between items-center mb-4">
                     <h2 class="font-bold text-slate-200 flex items-center gap-2">
-                        <i class="fa-solid fa-gas-pump text-amber-400"></i> ڈیزل و مینٹیننس لاگ
+                        <i class="fa-solid fa-oil-can text-red-400"></i> ڈیزل و مینٹیننس لاگ
                     </h2>
-                    <button onclick="openModal('fuel-modal')" class="bg-slate-700 hover:bg-slate-600 text-xs px-3 py-1.5 rounded-lg text-slate-200">
+                    <button onclick="openModal('fuel-modal')" class="bg-slate-800 hover:bg-slate-700 text-xs px-3 py-1.5 rounded-xl border border-slate-700 text-slate-200">
                         + نیا خرچہ شامل کریں
                     </button>
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-right text-xs md:text-sm">
-                        <thead class="bg-slate-900/80 text-slate-400">
+                        <thead class="bg-slate-950/80 text-slate-400">
                             <tr>
                                 <th class="p-3">تاریخ</th>
-                                <th class="p-3">گاڑی نمبر</th>
-                                <th class="p-3">قسم (ڈیزل / ریپئیر)</th>
+                                <th class="p-3">گاڑی / کرین #</th>
+                                <th class="p-3">قسم</th>
                                 <th class="p-3">رقم (SAR)</th>
-                                <th class="p-3">تفصیل / ڈرائیور</th>
+                                <th class="p-3">تفصیل</th>
                             </tr>
                         </thead>
-                        <tbody id="fuel-table-body" class="divide-y divide-slate-700/60 text-slate-200">
+                        <tbody id="fuel-table-body" class="divide-y divide-slate-800 text-slate-200">
                             <!-- Dynamic Fuel Records -->
                         </tbody>
                     </table>
@@ -186,56 +244,81 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-slate-800/80 border-t border-slate-800 text-center py-4 text-xs text-slate-500">
-        FleetFlow Transporter & Logistics System &copy; 2026 | محفوظ شدہ ڈاٹا
+    <footer class="bg-slate-900 border-t border-slate-800 text-center py-4 text-xs text-slate-500 font-eng">
+        <span id="footer-company-name">AL BAWANI SERVICES</span> &copy; 2026 | FleetFlow Logistics Management System
     </footer>
 
+    <!-- SET COMPANY NAME MODAL -->
+    <div id="company-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-sm p-5 shadow-2xl space-y-4 text-right">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                <h3 class="font-bold text-amber-400 flex items-center gap-2">
+                    <i class="fa-solid fa-building"></i> اپنی کمپنی کا نام درج کریں
+                </h3>
+                <button onclick="closeModal('company-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="space-y-3">
+                <label class="block text-xs text-slate-400">کمپنی کا نام (Company Name)</label>
+                <input type="text" id="company-name-input" placeholder="مثلاً: AGC / Al Bawani / Transporter" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 text-xs focus:outline-none focus:border-amber-400">
+                <button onclick="saveCompanyName()" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold p-2.5 rounded-xl text-xs transition">
+                    کمپنی کا نام سیو کریں
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- ADD TRIP MODAL -->
-    <div id="trip-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4 text-right">
-            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+    <div id="trip-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 text-right">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <h3 class="font-bold text-amber-400 flex items-center gap-2">
                     <i class="fa-solid fa-truck-pickup"></i> نیا ٹرپ درج کریں
                 </h3>
                 <button onclick="closeModal('trip-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
             <form id="add-trip-form" onsubmit="saveTrip(event)" class="space-y-3 text-xs md:text-sm">
-                <div>
-                    <label class="block text-slate-400 mb-1">سائٹ / لوکیشن (Site)</label>
-                    <input type="text" id="trip-site" required placeholder="مثلاً: سکس بلیک کیتھیا سٹی / درما" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-slate-400 mb-1">کمپنی کا نام (Company)</label>
+                        <input type="text" id="trip-company" required placeholder="مثلاً: Al Bawani / AGC" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 mb-1">سائٹ (Site Location)</label>
+                        <input type="text" id="trip-site" required placeholder="مثلاً: سکس بلیک / درما" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-slate-400 mb-1">ڈرائیور کا نام</label>
-                        <input type="text" id="trip-driver" required placeholder="مثلاً: نیاز / شکیل" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                        <input type="text" id="trip-driver" required value="Niaz (91000045)" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">گاڑی / کرین #</label>
-                        <input type="text" id="trip-vehicle" required placeholder="مثلاً: Crane-02 / Truck 14" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                        <input type="text" id="trip-vehicle" required placeholder="مثلاً: Crane-02 / Truck 14" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
                     </div>
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">مواد / سامان (Material)</label>
-                    <input type="text" id="trip-material" required placeholder="مثلاً: ایکسٹرنل میٹریل / کنکریٹ" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                    <input type="text" id="trip-material" required placeholder="مثلاً: ایکسٹرنل میٹریل / کنکریٹ" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-slate-400 mb-1">شفٹ</label>
-                        <select id="trip-shift" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                        <select id="trip-shift" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none">
                             <option value="Day">Day (08:00 AM - 08:00 PM)</option>
                             <option value="Night">Night (08:00 PM - 08:00 AM)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">حالت (Status)</label>
-                        <select id="trip-status" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none focus:border-amber-400">
+                        <select id="trip-status" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none">
                             <option value="ڈیلیور ہو گیا">ڈیلیور ہو گیا (Delivered)</option>
                             <option value="راستے میں ہے">راستے میں ہے (In Transit)</option>
                             <option value="پینڈنگ">پینڈنگ (Pending)</option>
                         </select>
                     </div>
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold p-2.5 rounded-lg transition mt-2">
+                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold p-2.5 rounded-xl transition mt-2">
                     محفوظ کریں (Save Trip)
                 </button>
             </form>
@@ -243,10 +326,10 @@
     </div>
 
     <!-- DIESEL MODAL -->
-    <div id="fuel-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-md p-5 shadow-2xl space-y-4 text-right">
-            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
-                <h3 class="font-bold text-amber-400 flex items-center gap-2">
+    <div id="fuel-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-md p-5 shadow-2xl space-y-4 text-right">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                <h3 class="font-bold text-red-400 flex items-center gap-2">
                     <i class="fa-solid fa-gas-pump"></i> ڈیزل یا خرچہ درج کریں
                 </h3>
                 <button onclick="closeModal('fuel-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
@@ -254,71 +337,129 @@
             <form id="add-fuel-form" onsubmit="saveFuel(event)" class="space-y-3 text-xs md:text-sm">
                 <div>
                     <label class="block text-slate-400 mb-1">گاڑی یا کرین نمبر</label>
-                    <input type="text" id="fuel-vehicle" required placeholder="مثلاً: Crane #01" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100 focus:outline-none">
+                    <input type="text" id="fuel-vehicle" required placeholder="مثلاً: Crane #01" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100 focus:outline-none">
                 </div>
                 <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-slate-400 mb-1">قسم</label>
-                        <select id="fuel-type" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100">
+                        <select id="fuel-type" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100">
                             <option value="ڈیزل">ڈیزل (Fuel)</option>
                             <option value="مینٹیننس">مینٹیننس (Maintenance)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-slate-400 mb-1">رقم (SAR)</label>
-                        <input type="number" id="fuel-cost" required placeholder="مثلاً: 150" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100">
+                        <input type="number" id="fuel-cost" required placeholder="مثلاً: 150" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100">
                     </div>
                 </div>
                 <div>
                     <label class="block text-slate-400 mb-1">تفصیل / نوٹس</label>
-                    <input type="text" id="fuel-notes" placeholder="مثلاً: فل ٹینک کروایا" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-slate-100">
+                    <input type="text" id="fuel-notes" placeholder="مثلاً: فل ٹینک کروایا - Niaz (91000045)" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-2.5 text-slate-100">
                 </div>
-                <button type="submit" class="w-full bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold p-2.5 rounded-lg transition">
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold p-2.5 rounded-xl transition">
                     خرچہ محفوظ کریں
                 </button>
             </form>
         </div>
     </div>
 
+    <!-- PRINTABLE GATE PASS MODAL -->
+    <div id="gatepass-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white text-slate-900 border border-slate-300 rounded-2xl w-full max-w-lg p-6 shadow-2xl space-y-4 text-right" id="printable-gatepass">
+            <div class="flex justify-between items-center border-b pb-3 border-slate-200">
+                <div>
+                    <h2 class="font-bold text-lg font-eng text-slate-900" id="pass-company-header">COMPANY NAME</h2>
+                    <p class="text-xs text-slate-600">Material Gate Pass & Dispatch Slip</p>
+                </div>
+                <div class="text-left font-mono text-xs">
+                    <p class="font-bold text-red-600">OFFICIAL VOUCHER</p>
+                    <p id="pass-date" class="text-slate-500"></p>
+                </div>
+            </div>
+            <div id="pass-details" class="space-y-2 text-xs md:text-sm text-slate-800 py-2">
+                <!-- Pass content injected dynamically -->
+            </div>
+            <div class="border-t pt-4 border-slate-200 flex justify-between items-center text-xs text-slate-500">
+                <div>سیکورٹی اپرووڈ: __________</div>
+                <div>دستخط ڈرائیور: __________</div>
+            </div>
+            <div class="flex gap-2 justify-end no-print pt-2">
+                <button onclick="window.print()" class="bg-slate-900 text-white font-bold px-4 py-2 rounded-lg text-xs flex items-center gap-1">
+                    <i class="fa-solid fa-print"></i> پرنٹ کریں
+                </button>
+                <button onclick="closeModal('gatepass-modal')" class="bg-slate-200 text-slate-800 px-4 py-2 rounded-lg text-xs font-bold">
+                    بند کریں
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- WHATSAPP REPORT MODAL -->
-    <div id="whatsapp-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
-        <div class="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-lg p-5 shadow-2xl space-y-4 text-right">
-            <div class="flex justify-between items-center border-b border-slate-700 pb-2">
+    <div id="whatsapp-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-800 rounded-3xl w-full max-w-lg p-5 shadow-2xl space-y-4 text-right">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
                 <h3 class="font-bold text-emerald-400 flex items-center gap-2">
-                    <i class="fa-brands fa-whatsapp"></i> واٹس ایپ ڈیلی رپورٹ (Ready to Send)
+                    <i class="fa-brands fa-whatsapp text-lg"></i> واٹس ایپ ڈیلی رپورٹ
                 </h3>
                 <button onclick="closeModal('whatsapp-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
-            <textarea id="whatsapp-text-area" rows="10" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs md:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none"></textarea>
+            <textarea id="whatsapp-text-area" rows="10" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs md:text-sm text-slate-200 font-mono leading-relaxed focus:outline-none"></textarea>
             <div class="flex gap-2">
-                <button onclick="copyAndOpenWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-2.5 rounded-lg flex items-center justify-center gap-2">
+                <button onclick="copyAndOpenWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold p-2.5 rounded-xl flex items-center justify-center gap-2">
                     <i class="fa-solid fa-paper-plane"></i> کاپی کریں اور واٹس ایپ کھولیں
                 </button>
             </div>
         </div>
     </div>
 
+    <!-- GOOGLE TRANSLATE SCRIPT -->
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ur',
+                includedLanguages: 'ur,ar,en,hi,bn,tl,pa,fa,ps,fr,es,tr',
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // Data Store using LocalStorage
+        let companyName = localStorage.getItem('fleet_company_name') || 'AL BAWANI SERVICES';
         let tripsData = JSON.parse(localStorage.getItem('fleet_trips')) || [];
         let fuelData = JSON.parse(localStorage.getItem('fleet_fuel')) || [];
 
-        // Initialize App
         document.addEventListener('DOMContentLoaded', () => {
+            updateCompanyUI();
             renderTrips();
             renderFuel();
             updateStats();
         });
 
-        // Save Data to LocalStorage
+        function updateCompanyUI() {
+            document.getElementById('display-company-name').innerText = companyName;
+            document.getElementById('footer-company-name').innerText = companyName;
+            document.getElementById('company-name-input').value = companyName;
+            document.getElementById('trip-company').value = companyName;
+        }
+
+        function saveCompanyName() {
+            const inputVal = document.getElementById('company-name-input').value.trim();
+            if(inputVal) {
+                companyName = inputVal;
+                localStorage.setItem('fleet_company_name', companyName);
+                updateCompanyUI();
+                closeModal('company-modal');
+            }
+        }
+
         function saveToStorage() {
             localStorage.setItem('fleet_trips', JSON.stringify(tripsData));
             localStorage.setItem('fleet_fuel', JSON.stringify(fuelData));
             updateStats();
         }
 
-        // Tab Navigation Switcher
         function switchTab(tab) {
             ['trips', 'roster', 'fuel'].forEach(t => {
                 document.getElementById(`tab-${t}`).classList.add('hidden');
@@ -328,17 +469,16 @@
             document.getElementById(`tab-btn-${tab}`).className = "py-2.5 px-4 font-bold border-b-2 border-amber-400 text-amber-400 flex items-center gap-2 whitespace-nowrap";
         }
 
-        // Modal Controls
         function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
         function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
-        // Add Trip Handler
         function saveTrip(e) {
             e.preventDefault();
             const newTrip = {
                 id: Date.now(),
                 time: new Date().toLocaleTimeString('ur-PK', { hour: '2-digit', minute: '2-digit' }),
                 date: new Date().toLocaleDateString('en-GB'),
+                company: document.getElementById('trip-company').value || companyName,
                 site: document.getElementById('trip-site').value,
                 driver: document.getElementById('trip-driver').value,
                 vehicle: document.getElementById('trip-vehicle').value,
@@ -351,9 +491,10 @@
             renderTrips();
             closeModal('trip-modal');
             document.getElementById('add-trip-form').reset();
+            document.getElementById('trip-company').value = companyName;
+            document.getElementById('trip-driver').value = 'Niaz (91000045)';
         }
 
-        // Add Fuel Handler
         function saveFuel(e) {
             e.preventDefault();
             const newFuel = {
@@ -371,68 +512,97 @@
             document.getElementById('add-fuel-form').reset();
         }
 
-        // Delete Trip
         function deleteTrip(id) {
             tripsData = tripsData.filter(t => t.id !== id);
             saveToStorage();
             renderTrips();
         }
 
-        // Render Trips Table and Shift Roster
+        function printGatePass(id) {
+            const t = tripsData.find(trip => trip.id === id);
+            if (!t) return;
+            document.getElementById('pass-company-header').innerText = t.company || companyName;
+            document.getElementById('pass-date').innerText = `${t.date} ${t.time}`;
+            document.getElementById('pass-details').innerHTML = `
+                <div class="grid grid-cols-2 gap-2 border-b pb-2">
+                    <div><strong>کمپنی:</strong> ${t.company || companyName}</div>
+                    <div><strong>سائٹ / لوکیشن:</strong> ${t.site}</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b pb-2">
+                    <div><strong>گاڑی / کرین #:</strong> ${t.vehicle}</div>
+                    <div><strong>ڈرائیور:</strong> ${t.driver}</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 border-b pb-2">
+                    <div><strong>شفٹ:</strong> ${t.shift} Shift</div>
+                    <div><strong>اسٹیٹس:</strong> ${t.status}</div>
+                </div>
+                <div><strong>میٹریل تفصیلا:</strong> ${t.material}</div>
+            `;
+            openModal('gatepass-modal');
+        }
+
+        function filterTrips() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const rows = document.querySelectorAll('#trips-table-body tr');
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                row.style.display = text.includes(query) ? '' : 'none';
+            });
+        }
+
         function renderTrips() {
             const tbody = document.getElementById('trips-table-body');
             const dayShiftList = document.getElementById('day-shift-list');
             const nightShiftList = document.getElementById('night-shift-list');
-            document.getElementById('trip-count-badge').innerText = `${tripsData.length} اینٹریز`;
+            document.getElementById('trip-count-badge').innerText = `${tripsData.length} Entries`;
 
             tbody.innerHTML = tripsData.length === 0 
-                ? `<tr><td colspan="7" class="p-4 text-center text-slate-500">کوئی ڈیٹا موجود نہیں ہے۔ نیا ٹرپ درج کریں۔</td></tr>`
+                ? `<tr><td colspan="8" class="p-4 text-center text-slate-500">کوئی ڈیٹا موجود نہیں ہے۔ نیا ٹرپ درج کریں۔</td></tr>`
                 : tripsData.map(t => `
-                    <tr class="hover:bg-slate-800/50">
-                        <td class="p-3 text-slate-400 text-xs">${t.date}<br>${t.time}</td>
-                        <td class="p-3 font-semibold text-amber-300">${t.site}</td>
+                    <tr class="hover:bg-slate-850 transition">
+                        <td class="p-3 text-slate-400 text-xs font-mono">${t.date}<br>${t.time}</td>
+                        <td class="p-3 font-semibold text-white">${t.company || companyName}</td>
+                        <td class="p-3 text-amber-300 font-semibold">${t.site}</td>
                         <td class="p-3">${t.driver}</td>
-                        <td class="p-3"><span class="bg-slate-700 px-2 py-0.5 rounded text-xs">${t.vehicle}</span></td>
-                        <td class="p-3">${t.material}</td>
+                        <td class="p-3"><span class="bg-slate-800 border border-slate-700 px-2 py-0.5 rounded text-xs font-mono">${t.vehicle}</span></td>
+                        <td class="p-3 text-slate-300">${t.material}</td>
                         <td class="p-3">
                             <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${t.status === 'ڈیلیور ہو گیا' ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-amber-500/10 text-amber-400'}">
                                 ${t.status}
                             </span>
                         </td>
-                        <td class="p-3 text-center">
+                        <td class="p-3 text-center flex items-center justify-center gap-2">
+                            <button onclick="printGatePass(${t.id})" class="text-xs bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 px-2 py-1 rounded" title="گیٹ پاس پرنٹ کریں"><i class="fa-solid fa-receipt"></i> پاس</button>
                             <button onclick="deleteTrip(${t.id})" class="text-rose-400 hover:text-rose-300"><i class="fa-solid fa-trash-can"></i></button>
                         </td>
                     </tr>
                 `).join('');
 
-            // Render Shift Roster view
             const dayTrips = tripsData.filter(t => t.shift === 'Day');
             const nightTrips = tripsData.filter(t => t.shift === 'Night');
 
             dayShiftList.innerHTML = dayTrips.length === 0 ? `<p class="text-xs text-slate-500">کوئی ڈے شفٹ ریکارڈ نہیں</p>` :
-                dayTrips.map(t => `<div class="p-2 bg-slate-900/60 rounded flex justify-between items-center text-xs"><span><strong>${t.driver}</strong> (${t.vehicle})</span> <span class="text-amber-400">${t.site}</span></div>`).join('');
+                dayTrips.map(t => `<div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs"><span><strong>${t.driver}</strong> (${t.vehicle}) - <span class="text-slate-400">${t.company || companyName}</span></span> <span class="text-amber-400 font-semibold">${t.site}</span></div>`).join('');
 
             nightShiftList.innerHTML = nightTrips.length === 0 ? `<p class="text-xs text-slate-500">کوئی نائٹ شفٹ ریکارڈ نہیں</p>` :
-                nightTrips.map(t => `<div class="p-2 bg-slate-900/60 rounded flex justify-between items-center text-xs"><span><strong>${t.driver}</strong> (${t.vehicle})</span> <span class="text-indigo-400">${t.site}</span></div>`).join('');
+                nightTrips.map(t => `<div class="p-2.5 bg-slate-950 rounded-xl border border-slate-800 flex justify-between items-center text-xs"><span><strong>${t.driver}</strong> (${t.vehicle}) - <span class="text-slate-400">${t.company || companyName}</span></span> <span class="text-indigo-400 font-semibold">${t.site}</span></div>`).join('');
         }
 
-        // Render Fuel Table
         function renderFuel() {
             const tbody = document.getElementById('fuel-table-body');
             tbody.innerHTML = fuelData.length === 0 
                 ? `<tr><td colspan="5" class="p-4 text-center text-slate-500">کوئی خرچہ ریکارڈ نہیں ہے۔</td></tr>`
                 : fuelData.map(f => `
-                    <tr class="hover:bg-slate-800/50">
-                        <td class="p-3 text-slate-400 text-xs">${f.date}</td>
-                        <td class="p-3 font-semibold">${f.vehicle}</td>
-                        <td class="p-3"><span class="bg-amber-500/10 text-amber-400 px-2 py-0.5 rounded text-xs">${f.type}</span></td>
-                        <td class="p-3 font-bold text-emerald-400">${f.cost} SAR</td>
+                    <tr class="hover:bg-slate-850">
+                        <td class="p-3 text-slate-400 text-xs font-mono">${f.date}</td>
+                        <td class="p-3 font-semibold font-mono">${f.vehicle}</td>
+                        <td class="p-3"><span class="bg-red-500/10 text-red-400 px-2 py-0.5 rounded text-xs border border-red-500/20">${f.type}</span></td>
+                        <td class="p-3 font-bold text-emerald-400 font-mono">${f.cost} SAR</td>
                         <td class="p-3 text-slate-400">${f.notes || '-'}</td>
                     </tr>
                 `).join('');
         }
 
-        // Update Dashboard Stats
         function updateStats() {
             document.getElementById('stat-total-trips').innerText = tripsData.length;
             document.getElementById('stat-delivered').innerText = tripsData.filter(t => t.status === 'ڈیلیور ہو گیا').length;
@@ -444,22 +614,21 @@
             document.getElementById('stat-drivers').innerText = uniqueDrivers.size;
         }
 
-        // Generate WhatsApp Structured Daily Summary
         function generateWhatsAppReport() {
             const today = new Date().toLocaleDateString('en-GB');
-            let report = `📋 *ٹرانسپورٹ و مٹیریل روزانہ کی رپورٹ* (${today})\n`;
-            report += `------------------------------------\n\n`;
+            let report = `🏢 *${companyName.toUpperCase()} - DAILY LOGISTICS REPORT* (${today})\n`;
+            report += `====================================\n\n`;
             
             report += `🚛 *میٹریل ڈیلیوری لاگز:*\n`;
             if (tripsData.length === 0) {
                 report += `• آج کوئی ٹرپ ریکارڈ نہیں درج ہوا۔\n`;
             } else {
                 tripsData.slice(0, 10).forEach((t, index) => {
-                    report += `${index + 1}. *${t.site}* | ${t.driver} (${t.vehicle}) | ${t.material} [${t.status}]\n`;
+                    report += `${index + 1}. *[${t.company || companyName}]* ${t.site} | ${t.driver} (${t.vehicle}) | ${t.material} [${t.status}]\n`;
                 });
             }
 
-            report += `\n⛽ *ڈیزل و مینٹیننس:* SAR ${fuelData.reduce((acc, c) => acc + c.cost, 0)}\n`;
+            report += `\n⛽ *ڈیزیل و مینٹیننس ٹوٹل:* SAR ${fuelData.reduce((acc, c) => acc + c.cost, 0)}\n`;
             report += `\nگروپ اپ ڈیٹ کے لیے سمارٹ ٹرانسپورٹر ایپ سے جنریٹ کردہ۔`;
 
             document.getElementById('whatsapp-text-area').value = report;
@@ -473,12 +642,11 @@
             window.open(`https://wa.me/?text=${encodeURIComponent(textArea.value)}`, '_blank');
         }
 
-        // Export CSV Function
         function exportCSV() {
             if (tripsData.length === 0) return alert('ڈاؤن لوڈ کرنے کے لیے کوئی ڈیٹا موجود نہیں ہے!');
-            let csv = 'Date,Time,Site,Driver,Vehicle,Material,Shift,Status\n';
+            let csv = 'Date,Time,Company,Site,Driver,Vehicle,Material,Shift,Status\n';
             tripsData.forEach(t => {
-                csv += `"${t.date}","${t.time}","${t.site}","${t.driver}","${t.vehicle}","${t.material}","${t.shift}","${t.status}"\n`;
+                csv += `"${t.date}","${t.time}","${t.company || companyName}","${t.site}","${t.driver}","${t.vehicle}","${t.material}","${t.shift}","${t.status}"\n`;
             });
             const blob = new Blob([csv], { type: 'text/csv' });
             const url = window.URL.createObjectURL(blob);
